@@ -1,0 +1,27 @@
+DNS Management godaddy
+https://dcc.godaddy.com/control/efficientdevs.com/dns
+
+->mysql -u root -p ==> mysql connectDB_HOST=localhost
+->mysqldump -uroot -p restaurant > restaurant.sql(backup database from server command)
+=>
+ old server:
+ pos@15.206.9.3
+
+->
+  DB_USER=root
+  DB_PASS=ew@AWS21 --
+  DB_NAME=restaurant
+  SECRET_KEY=lessonone
+  PORT=3002
+->
+  file:restarunt
+  cd /opt/restaurant
+  forever stop dist/index.js
+  forever start dist/index.js
+  file: timelinetracker
+  forever start/.bin/www
+=>
+  new server:
+  Eezzypos@13.200.83.203
+
+

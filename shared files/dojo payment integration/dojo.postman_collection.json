@@ -1,0 +1,196 @@
+{
+	"info": {
+		"_postman_id": "007b7e94-5222-42d5-8c0a-3478c8efe6c8",
+		"name": "dojo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1517178"
+	},
+	"item": [
+		{
+			"name": "create_intent",
+			"item": [
+				{
+					"name": "http://localhost:8080/api/dojo/create-intents",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic sk_sandbox_PnApegNsAL54oXLBIXcfBC1lIVALaLa4T9s3pb_mh4SebNAXH915aPJpu7Q2yJl26qi8BnWEcGyZJQpk1Ux3BA",
+								"type": "text"
+							},
+							{
+								"key": "Version",
+								"value": "2024-09-30",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"amount\": {\n    \"value\": 100,\n    \"currencyCode\": \"GBP\"\n  },\n  \"reference\": \"Order-0001\",\n  \"paymentMethods\": [\"Card\", \"Wallet\"]\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/dojo/create-intents",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dojo",
+								"create-intents"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "createTerminalSession",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"terminalId\": \"tm_sandbox_66ed31d91221c334558d1f2c\",\n  \"details\": {\n    \"sale\": {\n      \"paymentIntentId\": \"pi_sandbox_PnXzaSdogESIH6gZ7zca7Q\"\n    },\n    \"sessionType\": \"Sale\"\n  }\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/dojo/createTerminalSession",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dojo",
+								"createTerminalSession"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getTerminals",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/dojo/getTerminals",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dojo",
+								"getTerminals"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SignatureVerification",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"terminalId\": \"ts_sandbox_672b368326fbdfedddb682a2\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/dojo/SignatureVerification",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dojo",
+								"SignatureVerification"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cancelSession",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Basic sk_sandbox_PnApegNsAL54oXLBIXcfBC1lIVALaLa4T9s3pb_mh4SebNAXH915aPJpu7Q2yJl26qi8BnWEcGyZJQpk1Ux3BA",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Version",
+								"value": "2024-09-30",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"terminalId\": \"ts_sandbox_672b6d800d11e3a409b7d57b\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/dojo/cancelSession",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dojo",
+								"cancelSession"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "manage payments",
+			"item": []
+		}
+	]
+}
